@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "clips": {
+      "minItems": 1,
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "source_frames": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000
+          },
+          "rate_percent": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "overlap_previous": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          }
+        },
+        "required": [
+          "id",
+          "source_frames",
+          "rate_percent",
+          "overlap_previous"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "clips"
+  ],
+  "additionalProperties": false
+}
